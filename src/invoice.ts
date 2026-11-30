@@ -14,6 +14,7 @@ export interface Invoice {
 }
 
 export function lineTotalCents(item: LineItem): number {
+  if (item.quantity < 0) throw new Error(`Negative quantity on "${item.description}"`);
   return item.quantity * item.unitPriceCents;
 }
 
